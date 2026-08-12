@@ -60,9 +60,7 @@ def save_results_to_files(
     worksheet = workbook.active
 
     # Поиск номера колонки "ссылка на объявление"
-    url_column = columns_order.index(
-        "ссылка на объявление"
-    ) + 1
+    url_column = columns_order.index("ссылка на объявление") + 1
 
     for row in range(2, worksheet.max_row + 1):
         cell = worksheet.cell(
@@ -70,16 +68,11 @@ def save_results_to_files(
             column=url_column,
         )
 
-        if (
-                cell.value
-                and isinstance(cell.value, str)
-                and cell.value.startswith("https://")
-        ):
+        if cell.value and isinstance(cell.value, str) and cell.value.startswith("https://"):
             cell.hyperlink = cell.value
             cell.style = "Hyperlink"
 
     workbook.save(excel_path)
-
 
     # Экспорт в CSV
     # utf-8-sig для корректного отображения кириллицы
@@ -89,7 +82,4 @@ def save_results_to_files(
         encoding="utf-8-sig",
     )
 
-    print(
-        f"Экспорт завершён: "
-        f"{excel_path}, {csv_path}"
-    )
+    print(f"Экспорт завершён: " f"{excel_path}, {csv_path}")

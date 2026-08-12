@@ -220,4 +220,3 @@ def test_main_handles_empty_filtered_results(tmp_path, monkeypatch):
     assert len(exported_results) == 1
     assert exported_results[0]["article"] == "223112R020"
     assert exported_results[0]["title"] == "не найдено"
-

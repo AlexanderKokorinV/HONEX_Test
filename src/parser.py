@@ -55,6 +55,7 @@ def extract_geo_data(html: str) -> dict[str, str]:
 
     return {}
 
+
 def get_region(
     locality: str | None,
     url: str | None,
@@ -86,10 +87,11 @@ def get_region(
 
     return None
 
+
 def parse_html(
-        html: str,
-        article_code: str,
-        query: str,
+    html: str,
+    article_code: str,
+    query: str,
 ) -> list[dict]:
     """Извлекает объявления из HTML-страницы Avito"""
 
@@ -106,9 +108,7 @@ def parse_html(
 
         # --------Заголовок--------
 
-        title_element = card.select_one(
-            '[data-marker="item-title"]'
-        )
+        title_element = card.select_one('[data-marker="item-title"]')
 
         if not title_element:
             continue
@@ -133,11 +133,7 @@ def parse_html(
 
         # --------ID объявления--------
 
-        item_id = (
-                card.get("data-item-id")
-                or card.get("id")
-                or url
-        )
+        item_id = card.get("data-item-id") or card.get("id") or url
 
         # --------Город--------
 
@@ -152,9 +148,7 @@ def parse_html(
 
         # --------Цена--------
 
-        price_element = card.select_one(
-            'meta[itemprop="price"]'
-        )
+        price_element = card.select_one('meta[itemprop="price"]')
 
         price = None
 
@@ -175,9 +169,7 @@ def parse_html(
 
         # --------Локация--------
 
-        location_element = card.select_one(
-            '[data-marker="item-location"]'
-        )
+        location_element = card.select_one('[data-marker="item-location"]')
 
         location = (
             location_element.get_text(
@@ -190,9 +182,7 @@ def parse_html(
 
         # --------Состояние--------
 
-        condition_element = card.select_one(
-            '[data-marker="iva-item/2969"]'
-        )
+        condition_element = card.select_one('[data-marker="iva-item/2969"]')
 
         condition = (
             condition_element.get_text(
@@ -205,17 +195,19 @@ def parse_html(
 
         # --------Результат--------
 
-        parsed_items.append({
-            "item_id": item_id,
-            "article": article_code,
-            "search_query": query,
-            "title": title,
-            "price": price,
-            "location": location,
-            "locality": locality,
-            "region": region,
-            "condition": condition,
-            "url": url,
-        })
+        parsed_items.append(
+            {
+                "item_id": item_id,
+                "article": article_code,
+                "search_query": query,
+                "title": title,
+                "price": price,
+                "location": location,
+                "locality": locality,
+                "region": region,
+                "condition": condition,
+                "url": url,
+            }
+        )
 
     return parsed_items

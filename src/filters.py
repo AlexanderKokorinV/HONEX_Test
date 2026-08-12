@@ -1,6 +1,5 @@
 from src.config import TOP_ITEMS_COUNT
 
-
 ALLOWED_REGIONS = {
     "Москва",
     "Московская область",
@@ -54,9 +53,7 @@ def filter_listings(listings: list[dict]) -> list[dict]:
 
     # 5. --------Сортировка по цене--------
 
-    filtered.sort(
-        key=lambda listing: listing["price"]
-    )
+    filtered.sort(key=lambda listing: listing["price"])
 
     # 6. --------TOP-5--------
 

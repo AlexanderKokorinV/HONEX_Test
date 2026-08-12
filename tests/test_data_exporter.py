@@ -72,10 +72,7 @@ def test_excel_contains_required_columns_and_hyperlink(tmp_path):
         "дата и время проверки",
     ]
 
-    actual_columns = [
-        cell.value
-        for cell in worksheet[1]
-    ]
+    actual_columns = [cell.value for cell in worksheet[1]]
 
     assert actual_columns == expected_columns
 
@@ -84,14 +81,10 @@ def test_excel_contains_required_columns_and_hyperlink(tmp_path):
         column=7,
     )
 
-    assert url_cell.value == (
-        "https://www.avito.ru/moskva/test_123"
-    )
+    assert url_cell.value == ("https://www.avito.ru/moskva/test_123")
 
     assert url_cell.hyperlink is not None
-    assert url_cell.hyperlink.target == (
-        "https://www.avito.ru/moskva/test_123"
-    )
+    assert url_cell.hyperlink.target == ("https://www.avito.ru/moskva/test_123")
 
 
 def test_csv_contains_required_columns_and_data(tmp_path):
@@ -119,9 +112,7 @@ def test_csv_contains_required_columns_and_data(tmp_path):
         csv_path=str(csv_path),
     )
 
-    csv_text = csv_path.read_text(
-        encoding="utf-8-sig"
-    )
+    csv_text = csv_path.read_text(encoding="utf-8-sig")
 
     assert "искомый артикул" in csv_text
     assert "поисковый запрос" in csv_text

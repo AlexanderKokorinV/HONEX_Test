@@ -13,9 +13,7 @@ def test_real_mocks_are_parsed_and_filtered(article_index):
     """Проверяет полный цикл парсинга и фильтрации реального mock-файла"""
     article = ARTICLES[article_index]
 
-    html = article["mock_file"].read_text(
-        encoding="utf-8"
-    )
+    html = article["mock_file"].read_text(encoding="utf-8")
 
     listings = parse_html(
         html=html,
@@ -28,32 +26,21 @@ def test_real_mocks_are_parsed_and_filtered(article_index):
     assert len(listings) == 30
     assert len(filtered) == 5
 
-    assert all(
-        listing["article"] == article["code"]
-        for listing in filtered
-    )
+    assert all(listing["article"] == article["code"] for listing in filtered)
+
+    assert all(listing["condition"] == "Новое" for listing in filtered)
 
     assert all(
-        listing["condition"] == "Новое"
-        for listing in filtered
-    )
-
-    assert all(
-        listing["region"] in {
+        listing["region"]
+        in {
             "Москва",
             "Московская область",
         }
         for listing in filtered
     )
 
-    assert all(
-        isinstance(listing["price"], (int, float))
-        for listing in filtered
-    )
+    assert all(isinstance(listing["price"], (int, float)) for listing in filtered)
 
-    prices = [
-        listing["price"]
-        for listing in filtered
-    ]
+    prices = [listing["price"] for listing in filtered]
 
     assert prices == sorted(prices)

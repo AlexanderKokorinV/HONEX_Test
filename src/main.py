@@ -1,9 +1,9 @@
 from datetime import datetime
 
 from src.config import ARTICLES
-from src.parser import parse_html
-from src.filters import filter_listings
 from src.data_exporter import save_results_to_files
+from src.filters import filter_listings
+from src.parser import parse_html
 
 
 def create_status_row(
@@ -25,9 +25,7 @@ def create_status_row(
         "condition": None,
         "url": None,
         "rank": None,
-        "checked_at": datetime.now().strftime(
-            "%Y-%m-%d %H:%M:%S"
-        ),
+        "checked_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
 
@@ -58,9 +56,7 @@ def main():
             continue
 
         try:
-            html = mock_file.read_text(
-                encoding="utf-8"
-            )
+            html = mock_file.read_text(encoding="utf-8")
 
         except OSError as error:
             print(f"Ошибка чтения файла: {error}")
@@ -104,16 +100,12 @@ def main():
 
         filtered = filter_listings(listings)
 
-        print(
-            f"После фильтрации: {len(filtered)}"
-        )
+        print(f"После фильтрации: {len(filtered)}")
 
         # 5. --------После фильтрации ничего не осталось--------
 
         if not filtered:
-            print(
-                "Подходящих объявлений не найдено."
-            )
+            print("Подходящих объявлений не найдено.")
 
             all_results.append(
                 create_status_row(
@@ -127,9 +119,7 @@ def main():
 
         # 6. --------Добавление ранга и даты проверки--------
 
-        checked_at = datetime.now().strftime(
-            "%Y-%m-%d %H:%M:%S"
-        )
+        checked_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         for index, listing in enumerate(
             filtered,
