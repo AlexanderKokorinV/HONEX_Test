@@ -34,7 +34,8 @@ def main():
 
     for article in ARTICLES:
         article_code = article["code"]
-        query = article_code
+        article_name = article["name"]
+        query = f"{article_code} {article_name}"
         mock_file = article["mock_file"]
 
         print("=" * 60)
@@ -56,7 +57,9 @@ def main():
             continue
 
         try:
-            html = mock_file.read_text(encoding="utf-8")
+            html = mock_file.read_text(
+                encoding="utf-8"
+            )
 
         except OSError as error:
             print(f"Ошибка чтения файла: {error}")
@@ -78,8 +81,6 @@ def main():
             article_code=article_code,
             query=query,
         )
-
-        print(f"Найдено: {len(listings)}")
 
         # 3. --------Вообще нет карточек--------
 
@@ -140,6 +141,7 @@ def main():
             print(f"Состояние: {listing['condition']}")
 
     # 7. --------Экспорт--------
+
 
     save_results_to_files(all_results)
 

@@ -14,8 +14,8 @@ def listing_factory():
         return {
             "item_id": item_id,
             "article": "223112R020",
-            "search_query": "223112R020",
-            "title": f"Тестовое объявление {item_id}",
+            "search_query": "223112R020 Прокладка головки блока цилиндра",
+            "title": f"Прокладка головки блока цилиндра {item_id}",
             "price": price,
             "locality": "Москва",
             "region": region,

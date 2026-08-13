@@ -6,11 +6,14 @@ from src.parser import parse_html
 
 
 @pytest.mark.parametrize(
-    "article_index",
-    [0, 1],
+    ("article_index", "expected_count"),
+    [
+        (0, 2),
+        (1, 1),
+    ],
 )
-def test_real_mocks_are_parsed_and_filtered(article_index):
-    """Проверяет полный цикл парсинга и фильтрации реального mock-файла"""
+def test_real_mocks_are_parsed_and_filtered(article_index, expected_count):
+    """Проверяет полный цикл парсинга и фильтрации реального mock-файла."""
     article = ARTICLES[article_index]
 
     html = article["mock_file"].read_text(encoding="utf-8")
@@ -18,13 +21,13 @@ def test_real_mocks_are_parsed_and_filtered(article_index):
     listings = parse_html(
         html=html,
         article_code=article["code"],
-        query=article["code"],
+        query=f'{article["code"]} {article["name"]}',
     )
 
     filtered = filter_listings(listings)
 
     assert len(listings) == 30
-    assert len(filtered) == 5
+    assert len(filtered) == expected_count
 
     assert all(listing["article"] == article["code"] for listing in filtered)
 

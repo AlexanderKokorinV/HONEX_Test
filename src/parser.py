@@ -1,4 +1,5 @@
 import json
+import os
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
@@ -7,9 +8,9 @@ from bs4 import BeautifulSoup
 def extract_geo_data(html: str) -> dict[str, str]:
     """Извлекает соответствие ID объявления и города из JSON-данных Avito"""
 
-    soup = BeautifulSoup(html, "html.parser")
+    soup = BeautifulSoup(html, "html.parser") # Преобразование HTML-строки в структурированный объект для поиска
 
-    for script in soup.find_all("script"):
+    for script in soup.find_all("script"): # Поиск нужного скрипта (фильтрация)
         script_text = script.string
 
         if not script_text:
@@ -20,17 +21,19 @@ def extract_geo_data(html: str) -> dict[str, str]:
             continue
 
         try:
-            data = json.loads(script_text)
+            data = json.loads(script_text) # Преобразование обычного текста скрипта в структурированный словарь Python
+
         except json.JSONDecodeError:
             continue
 
         try:
-            items = data["loaderData"]["data"]["catalog"]["items"]
+            items = data["loaderData"]["data"]["catalog"]["items"] # Переход к списку самих объявлений (items)
         except (KeyError, TypeError):
             continue
 
         geo_data = {}
 
+        # Сбор городов по каждому объявлению
         for item in items:
             item_id = item.get("id")
 
@@ -182,10 +185,10 @@ def parse_html(
 
         # --------Состояние--------
 
-        condition_element = card.select_one('[data-marker="iva-item/2969"]')
+        condition_element = card.select_one('[data-marker="iva-item/2969"]') # Находит нужный тег на странице
 
         condition = (
-            condition_element.get_text(
+            condition_element.get_text( # Возвращает текст
                 " ",
                 strip=True,
             )

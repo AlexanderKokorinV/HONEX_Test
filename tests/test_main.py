@@ -10,8 +10,8 @@ def test_main_processes_successful_article(tmp_path, monkeypatch):
         {
             "item_id": "123",
             "article": "223112R020",
-            "search_query": "223112R020",
-            "title": "Тестовое объявление",
+            "search_query": "223112R020 Прокладка головки блока цилиндра",
+            "title": "Прокладка головки блока цилиндра",
             "price": 1000,
             "locality": "Москва",
             "region": "Москва",
@@ -26,6 +26,7 @@ def test_main_processes_successful_article(tmp_path, monkeypatch):
         [
             {
                 "code": "223112R020",
+                "name": "Прокладка головки блока цилиндра",
                 "mock_file": mock_file,
             }
         ],
@@ -72,6 +73,7 @@ def test_main_handles_missing_mock_file(tmp_path, monkeypatch):
         [
             {
                 "code": "223112R020",
+                "name": "Прокладка головки блока цилиндра",
                 "mock_file": missing_file,
             }
         ],
@@ -108,6 +110,7 @@ def test_main_handles_read_error(monkeypatch):
         [
             {
                 "code": "223112R020",
+                "name": "Прокладка головки блока цилиндра",
                 "mock_file": BrokenMockFile(),
             }
         ],
@@ -139,6 +142,7 @@ def test_main_handles_no_listings(tmp_path, monkeypatch):
         [
             {
                 "code": "223112R020",
+                "name": "Прокладка головки блока цилиндра",
                 "mock_file": mock_file,
             }
         ],
@@ -174,8 +178,8 @@ def test_main_handles_empty_filtered_results(tmp_path, monkeypatch):
         {
             "item_id": "123",
             "article": "223112R020",
-            "search_query": "223112R020",
-            "title": "Тестовое объявление",
+            "search_query": "223112R020 Прокладка головки блока цилиндра",
+            "title": "Прокладка головки блока цилиндра",
             "price": 1000,
             "locality": "Киров",
             "region": None,
@@ -190,6 +194,7 @@ def test_main_handles_empty_filtered_results(tmp_path, monkeypatch):
         [
             {
                 "code": "223112R020",
+                "name": "Прокладка головки блока цилиндра",
                 "mock_file": mock_file,
             }
         ],
